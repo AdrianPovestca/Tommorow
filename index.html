@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOMORROW — See your future</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #080807;
+  --ivory: #eee8dc;
+  --gold: #c9a982;
+  --muted: #777168;
+}
+
+body {
+  min-height: 100svh;
+  background: #030303;
+  color: var(--ivory);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Sans', sans-serif;
+  overflow: hidden;
+}
+
+.phone {
+  position: relative;
+  width: min(100vw, 430px);
+  height: min(920px, 100svh);
+  min-height: 620px;
+  background:
+    radial-gradient(ellipse at 50% 48%, #201914 0%, #0c0b09 38%, #080807 75%);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 65px 28px 35px;
+}
+
+.noise {
+  position: absolute;
+  inset: 0;
+  opacity: .08;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+.brand {
+  font-family: 'Cormorant Garamond', serif;
+  letter-spacing: 9px;
+  font-size: 21px;
+  font-weight: 400;
+  z-index: 2;
+}
+
+.subtitle {
+  color: var(--muted);
+  letter-spacing: 4px;
+  font-size: 9px;
+  margin-top: 13px;
+  text-transform: uppercase;
+}
+
+.intro {
+  margin-top: 80px;
+  text-align: center;
+  z-index: 2;
+}
+
+.intro h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(35px, 10vw, 45px);
+  line-height: 1.14;
+}
+
+.intro p {
+  color: #a29a8d;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-top: 17px;
+}
+
+.universe {
+  width: 270px;
+  height: 270px;
+  margin-top: 45px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  transition: transform 1.5s ease;
+}
+
+.orbit {
+  position: absolute;
+  inset: 20px;
+  border: 1px solid rgba(201,169,130,.13);
+  border-radius: 50%;
+  animation: rotate 35s linear infinite;
+}
+
+.orbit::before {
+  content: '';
+  position: absolute;
+  top: 10%;
+  left: 15%;
+  width: 4px;
+  height: 4px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--gold);
+}
+
+.orb {
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%,
+    #dbc4a5 0%, #88715b 8%, #33271e 28%,
+    #171310 60%, #090807 78%);
+  box-shadow:
+    inset -10px -12px 25px #000,
+    0 0 35px rgba(201,169,130,.12),
+    0 0 100px rgba(201,169,130,.08);
+  animation: breathe 5s ease-in-out infinite;
+}
+
+.orb::after {
+  content: '';
+  position: absolute;
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  border: 1px solid rgba(235,210,180,.35);
+  box-shadow: 0 0 20px rgba(201,169,130,.12);
+}
+
+.star {
+  position: absolute;
+  color: #e7d0ad;
+  font-size: 25px;
+  text-shadow: 0 0 20px #c9a982;
+  top: 43px;
+  right: 66px;
+  animation: twinkle 3s infinite;
+}
+
+.cta {
+  margin-top: 35px;
+  border: 1px solid rgba(201,169,130,.65);
+  background: transparent;
+  color: var(--ivory);
+  padding: 19px 42px;
+  border-radius: 50px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  cursor: pointer;
+  box-shadow: 0 0 25px rgba(201,169,130,.08);
+  transition: .4s;
+  z-index: 3;
+}
+
+.cta:hover {
+  background: #d4b99a;
+  color: #090807;
+  box-shadow: 0 0 35px rgba(201,169,130,.3);
+}
+
+.footer {
+  margin-top: auto;
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: #746d63;
+}
+
+.result {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: rgba(8,7,6,.97);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 35px;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1s, visibility 1s;
+}
+
+.result.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.result-star {
+  font-size: 35px;
+  color: var(--gold);
+  text-shadow: 0 0 30px var(--gold);
+  animation: twinkle 2s infinite;
+}
+
+.result-label {
+  margin-top: 35px;
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: var(--gold);
+}
+
+.result h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: 43px;
+  line-height: 1.15;
+  margin-top: 28px;
+  max-width: 330px;
+}
+
+.result p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  color: #aaa095;
+  margin-top: 22px;
+  line-height: 1.4;
+}
+
+.result .cta {
+  margin-top: 55px;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  background: #080706;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: .5s;
+}
+
+.loading.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.loading-content {
+  text-align: center;
+}
+
+.loading-orb {
+  width: 110px;
+  height: 110px;
+  border: 1px solid #b99b78;
+  border-radius: 50%;
+  margin: 0 auto 35px;
+  box-shadow: 0 0 50px rgba(201,169,130,.2),
+              inset 0 0 30px rgba(201,169,130,.12);
+  animation: pulse 1.7s ease-in-out infinite;
+}
+
+.loading p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  color: #c8b49a;
+  animation: twinkle 2s infinite;
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@keyframes breathe {
+  0%,100% { transform: scale(.95); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes twinkle {
+  0%,100% { opacity: .5; }
+  50% { opacity: 1; }
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(.9); opacity: .6; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+
+@media(max-height:700px) {
+  .phone { padding-top: 35px; }
+  .intro { margin-top: 40px; }
+  .universe { margin-top: 15px; transform: scale(.85); }
+  .cta { margin-top: 5px; }
+}
+</style>
+</head>
+
+<body>
+<main class="phone">
+  <div class="noise"></div>
+  <canvas id="stars"></canvas>
+
+  <div class="brand">TOMORROW</div>
+  <div class="subtitle">Your future, simplified.</div>
+
+  <section class="intro">
+    <h1>Something is<br>waiting for you.</h1>
+    <p>ARE YOU READY TO KNOW?</p>
+  </section>
+
+  <div class="universe">
+    <div class="orbit"></div>
+    <div class="orb"></div>
+    <div class="star">✦</div>
+  </div>
+
+  <button class="cta" id="reveal">See My Future&nbsp; ✧</button>
+
+  <div class="footer">A GLIMPSE INTO TOMORROW</div>
+
+  <section class="loading" id="loading">
+    <div class="loading-content">
+      <div class="loading-orb"></div>
+      <p>Reading your tomorrow...</p>
+    </div>
+  </section>
+
+  <section class="result" id="result">
+    <div class="result-star">✧</div>
+    <div class="result-label">YOUR TOMORROW</div>
+    <h2 id="prediction"></h2>
+    <p id="detail"></p>
+    <button class="cta" id="again">Show me again ↗</button>
+  </section>
+</main>
+
+<script>
+const predictions = [
+  {
+    title: "You will open the fridge.",
+    detail: "You will find nothing interesting. And somehow, you'll check again 10 minutes later."
+  },
+  {
+    title: "You will check your phone.",
+    detail: "There will be no new messages. You will check again anyway."
+  },
+  {
+    title: "You will say 'I'm going to sleep early tonight.'",
+    detail: "You already know how this ends."
+  },
+  {
+    title: "You will forget why you entered a room.",
+    detail: "The universe has no explanation for this."
+  },
+  {
+    title: "You will make a coffee.",
+    detail: "It will get cold before you finish it."
+  },
+  {
+    title: "You will look for something.",
+    detail: "It will be in your hand the entire time."
+  },
+  {
+    title: "You will be hungry.",
+    detail: "Nothing in your kitchen will look good."
+  },
+  {
+    title: "You will open Instagram.",
+    detail: "Just for five minutes. Of course."
+  },
+  {
+    title: "You will move your pillow.",
+    detail: "The other side will somehow be worse."
+  },
+  {
+    title: "You will think about doing laundry.",
+    detail: "Thinking about it will be enough for today."
+  }
+];
+
+const reveal = document.getElementById('reveal');
+const again = document.getElementById('again');
+const loading = document.getElementById('loading');
+const result = document.getElementById('result');
+
+function showFuture() {
+  result.classList.remove('show');
+  loading.classList.add('show');
+
+  setTimeout(() => {
+    const item = predictions[Math.floor(Math.random() * predictions.length)];
+    document.getElementById('prediction').textContent = item.title;
+    document.getElementById('detail').textContent = item.detail;
+
+    loading.classList.remove('show');
+    result.classList.add('show');
+  }, 3200);
+}
+
+reveal.addEventListener('click', showFuture);
+again.addEventListener('click', showFuture);
+
+// Subtle animated stars
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resize() {
+  const rect = canvas.parentElement.getBoundingClientRect();
+  canvas.width = rect.width * devicePixelRatio;
+  canvas.height = rect.height * devicePixelRatio;
+  canvas.style.width = rect.width + 'px';
+  canvas.style.height = rect.height + 'px';
+  ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+
+  particles = Array.from({length: 45}, () => ({
+    x: Math.random() * rect.width,
+    y: Math.random() * rect.height,
+    size: Math.random() * 1.3,
+    alpha: Math.random(),
+    speed: .002 + Math.random() * .008
+  }));
+}
+
+function animate() {
+  const rect = canvas.parentElement.getBoundingClientRect();
+  ctx.clearRect(0, 0, rect.width, rect.height);
+
+  particles.forEach(p => {
+    p.alpha += p.speed;
+    const opacity = .15 + Math.abs(Math.sin(p.alpha)) * .55;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(222,190,150,${opacity})`;
+    ctx.fill();
+  });
+
+  requestAnimationFrame(animate);
+}
+
+window.addEventListener('resize', resize);
+resize();
+animate();
+</script>
+</body>
+</html>
