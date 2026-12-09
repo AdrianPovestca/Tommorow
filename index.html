@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TOMORROW — See your future</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap');
 
@@ -19,27 +20,156 @@
 
 body {
   min-height: 100svh;
-  background: #030303;
+  background:
+    radial-gradient(ellipse at center, #171411 0%, #080807 48%, #020202 100%);
   color: var(--ivory);
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: 'DM Sans', sans-serif;
   overflow: hidden;
+  padding: 20px 12px;
 }
 
-.phone {
+/* IPHONE FRAME */
+
+.device-shell {
   position: relative;
-  width: min(100vw, 430px);
-  height: min(920px, 100svh);
-  min-height: 620px;
+  width: min(390px, calc((100svh - 40px) * 390 / 844), calc(100vw - 24px));
+  aspect-ratio: 390 / 844;
+  padding: 9px;
+  border-radius: 57px;
+  background: linear-gradient(145deg, #555 0%, #171717 13%, #050505 48%, #292929 85%, #666 100%);
+  border: 1px solid #777;
+  box-shadow:
+    0 40px 100px rgba(0,0,0,.8),
+    0 12px 35px rgba(0,0,0,.6),
+    inset 0 0 2px rgba(255,255,255,.5);
+}
+
+.device-shell::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: 160px;
+  width: 3px;
+  height: 65px;
+  border-radius: 4px 0 0 4px;
+  background: linear-gradient(#777, #222);
+  box-shadow: 0 85px 0 #333;
+}
+
+.device-shell::after {
+  content: '';
+  position: absolute;
+  right: -4px;
+  top: 190px;
+  width: 3px;
+  height: 90px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(#777, #222);
+}
+
+.screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 47px;
+  overflow: hidden;
+  background: #080807;
+}
+
+/* STATUS BAR */
+
+.status-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 49px;
+  padding: 13px 27px 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  z-index: 20;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #eee8dc;
+  pointer-events: none;
+}
+
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.signal {
+  letter-spacing: -2px;
+  font-size: 13px;
+}
+
+.battery {
+  width: 19px;
+  height: 10px;
+  border: 1px solid #eee8dc;
+  border-radius: 3px;
+  position: relative;
+  margin-left: 2px;
+}
+
+.battery::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  right: 3px;
+  background: #eee8dc;
+  border-radius: 1px;
+}
+
+.battery::after {
+  content: '';
+  position: absolute;
+  right: -3px;
+  top: 2px;
+  width: 2px;
+  height: 4px;
+  background: #eee8dc;
+  border-radius: 0 2px 2px 0;
+}
+
+/* DYNAMIC ISLAND */
+
+.dynamic-island {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 105px;
+  height: 29px;
+  border-radius: 30px;
+  background: #000;
+  z-index: 21;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.035);
+  pointer-events: none;
+}
+
+/* APP SCREEN */
+
+.phone {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   background:
     radial-gradient(ellipse at 50% 48%, #201914 0%, #0c0b09 38%, #080807 75%);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 65px 28px 35px;
+  padding: 77px 28px 35px;
 }
 
 .noise {
@@ -67,7 +197,7 @@ body {
 }
 
 .intro {
-  margin-top: 80px;
+  margin-top: 72px;
   text-align: center;
   z-index: 2;
 }
@@ -89,7 +219,7 @@ body {
 .universe {
   width: 270px;
   height: 270px;
-  margin-top: 45px;
+  margin-top: 35px;
   position: relative;
   display: grid;
   place-items: center;
@@ -178,6 +308,8 @@ body {
   color: #746d63;
 }
 
+/* RESULT */
+
 .result {
   position: absolute;
   inset: 0;
@@ -234,6 +366,8 @@ body {
   margin-top: 55px;
 }
 
+/* LOADING */
+
 .loading {
   position: absolute;
   inset: 0;
@@ -280,6 +414,8 @@ canvas {
   z-index: 2;
 }
 
+/* ANIMATIONS */
+
 @keyframes breathe {
   0%,100% { transform: scale(.95); }
   50% { transform: scale(1.06); }
@@ -299,53 +435,80 @@ canvas {
   50% { transform: scale(1.12); opacity: 1; }
 }
 
-@media(max-height:700px) {
-  .phone { padding-top: 35px; }
+/* SMALL SCREENS */
+
+@media(max-height: 760px) {
+  .phone { padding-top: 70px; padding-bottom: 25px; }
   .intro { margin-top: 40px; }
-  .universe { margin-top: 15px; transform: scale(.85); }
-  .cta { margin-top: 5px; }
+  .universe { margin-top: 10px; transform: scale(.82); }
+  .cta { margin-top: 0; }
+}
+
+@media(max-width: 350px) {
+  .phone { padding-left: 15px; padding-right: 15px; }
+  .intro h1 { font-size: 34px; }
+  .universe { transform: scale(.78); margin-top: 5px; }
+  .result h2 { font-size: 36px; }
 }
 </style>
 </head>
 
 <body>
-<main class="phone">
-  <div class="noise"></div>
-  <canvas id="stars"></canvas>
 
-  <div class="brand">TOMORROW</div>
-  <div class="subtitle">Your future, simplified.</div>
+<div class="device-shell">
+  <div class="screen">
 
-  <section class="intro">
-    <h1>Something is<br>waiting for you.</h1>
-    <p>ARE YOU READY TO KNOW?</p>
-  </section>
-
-  <div class="universe">
-    <div class="orbit"></div>
-    <div class="orb"></div>
-    <div class="star">✦</div>
-  </div>
-
-  <button class="cta" id="reveal">See My Future&nbsp; ✧</button>
-
-  <div class="footer">A GLIMPSE INTO TOMORROW</div>
-
-  <section class="loading" id="loading">
-    <div class="loading-content">
-      <div class="loading-orb"></div>
-      <p>Reading your tomorrow...</p>
+    <div class="status-bar">
+      <span>9:41</span>
+      <div class="status-icons">
+        <span class="signal">▂▄▆</span>
+        <span>Wi-Fi</span>
+        <span class="battery"></span>
+      </div>
     </div>
-  </section>
 
-  <section class="result" id="result">
-    <div class="result-star">✧</div>
-    <div class="result-label">YOUR TOMORROW</div>
-    <h2 id="prediction"></h2>
-    <p id="detail"></p>
-    <button class="cta" id="again">Show me again ↗</button>
-  </section>
-</main>
+    <div class="dynamic-island"></div>
+
+    <main class="phone">
+      <div class="noise"></div>
+      <canvas id="stars"></canvas>
+
+      <div class="brand">TOMORROW</div>
+      <div class="subtitle">Your future, simplified.</div>
+
+      <section class="intro">
+        <h1>Something is<br>waiting for you.</h1>
+        <p>ARE YOU READY TO KNOW?</p>
+      </section>
+
+      <div class="universe">
+        <div class="orbit"></div>
+        <div class="orb"></div>
+        <div class="star">✦</div>
+      </div>
+
+      <button class="cta" id="reveal">See My Future&nbsp; ✧</button>
+
+      <div class="footer">A GLIMPSE INTO TOMORROW</div>
+
+      <section class="loading" id="loading">
+        <div class="loading-content">
+          <div class="loading-orb"></div>
+          <p>Reading your tomorrow...</p>
+        </div>
+      </section>
+
+      <section class="result" id="result">
+        <div class="result-star">✧</div>
+        <div class="result-label">YOUR TOMORROW</div>
+        <h2 id="prediction"></h2>
+        <p id="detail"></p>
+        <button class="cta" id="again">Show me again ↗</button>
+      </section>
+    </main>
+
+  </div>
+</div>
 
 <script>
 const predictions = [
@@ -402,6 +565,7 @@ function showFuture() {
 
   setTimeout(() => {
     const item = predictions[Math.floor(Math.random() * predictions.length)];
+
     document.getElementById('prediction').textContent = item.title;
     document.getElementById('detail').textContent = item.detail;
 
@@ -413,17 +577,20 @@ function showFuture() {
 reveal.addEventListener('click', showFuture);
 again.addEventListener('click', showFuture);
 
-// Subtle animated stars
+/* Animated stars */
+
 const canvas = document.getElementById('stars');
 const ctx = canvas.getContext('2d');
 let particles = [];
 
 function resize() {
   const rect = canvas.parentElement.getBoundingClientRect();
+
   canvas.width = rect.width * devicePixelRatio;
   canvas.height = rect.height * devicePixelRatio;
   canvas.style.width = rect.width + 'px';
   canvas.style.height = rect.height + 'px';
+
   ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
 
   particles = Array.from({length: 45}, () => ({
@@ -437,11 +604,14 @@ function resize() {
 
 function animate() {
   const rect = canvas.parentElement.getBoundingClientRect();
+
   ctx.clearRect(0, 0, rect.width, rect.height);
 
   particles.forEach(p => {
     p.alpha += p.speed;
+
     const opacity = .15 + Math.abs(Math.sin(p.alpha)) * .55;
+
     ctx.beginPath();
     ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
     ctx.fillStyle = `rgba(222,190,150,${opacity})`;
@@ -455,5 +625,6 @@ window.addEventListener('resize', resize);
 resize();
 animate();
 </script>
+
 </body>
 </html>
